@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: linear-gradient(135deg, #fff0f6, #ffe0ec, #fff7fb);
+    color: #75485c;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: 'Prompt', sans-serif;
+    cursor: pointer;
+    border: none;
+}
+
+/* FLOATING HEARTS */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff9fc5;
+    opacity: .6;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 780px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(15px);
+    border: 1px solid white;
+    border-radius: 35px;
+    box-shadow: 0 15px 50px rgba(228,108,157,.15);
+    padding: 55px 30px;
+    text-align: center;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.badge {
+    display: inline-block;
+    background: #ffe0ed;
+    color: #df6798;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Itim', cursive;
+    font-size: clamp(42px, 8vw, 80px);
+    color: #e9689d;
+    line-height: 1.2;
+}
+
+.hero h2 {
+    margin-top: 12px;
+    font-weight: 400;
+    font-size: 20px;
+    color: #ba7192;
+}
+
+.hero p {
+    margin: 25px auto;
+    max-width: 520px;
+    line-height: 2;
+}
+
+.main-heart {
+    font-size: 75px;
+    display: inline-block;
+    margin: 25px 0;
+    animation: beat 1.4s infinite;
+}
+
+@keyframes beat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.btn {
+    background: linear-gradient(135deg, #ff8fba, #e9689d);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 50px;
+    box-shadow: 0 7px 20px rgba(233,104,157,.25);
+    transition: .3s;
+    font-size: 16px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(233,104,157,.35);
+}
+
+.btn-outline {
+    background: white;
+    color: #e9689d;
+    border: 1px solid #ffb9d4;
+}
+
+/* SECTION */
+
+section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Itim', cursive;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #e9689d;
+}
+
+.section-title p {
+    margin-top: 10px;
+    color: #b57c95;
+}
+
+.hidden {
+    display: none;
+}
+
+/* LETTER */
+
+.letter {
+    background: rgba(255,255,255,.8);
+    border-radius: 30px;
+    padding: 40px;
+    border: 1px solid white;
+    box-shadow: 0 10px 35px rgba(220,125,165,.1);
+    line-height: 2.2;
+    font-size: 17px;
+}
+
+.letter p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Itim', cursive;
+    color: #e9689d;
+    font-size: 28px;
+}
+
+/* SLIDESHOW */
+
+.slideshow-box {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,.85);
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(220,125,165,.15);
+    border: 1px solid white;
+}
+
+.slide-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #ffe8f2;
+    aspect-ratio: 4 / 3;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 1.2s ease, transform 4s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.memory-caption {
+    text-align: center;
+    padding: 25px 10px 10px;
+}
+
+.memory-caption h3 {
+    font-family: 'Itim', cursive;
+    color: #e9689d;
+    font-size: 30px;
+}
+
+.memory-caption p {
+    margin-top: 8px;
+    color: #b57c95;
+    line-height: 1.8;
+}
+
+.slide-counter {
+    text-align: center;
+    margin-top: 20px;
+    color: #d96a98;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f5c6d9;
+    transition: .4s;
+}
+
+.dot.active {
+    width: 25px;
+    border-radius: 20px;
+    background: #e9689d;
+}
+
+/* END */
+
+.final-box {
+    text-align: center;
+    background: linear-gradient(135deg, #ffbdd8, #ffe9f2);
+    border-radius: 35px;
+    padding: 50px 25px;
+    box-shadow: 0 10px 30px rgba(226,108,156,.15);
+}
+
+.final-box h2 {
+    font-family: 'Itim', cursive;
+    color: #db568e;
+    font-size: clamp(38px, 6vw, 55px);
+}
+
+.final-box p {
+    line-height: 2;
+    margin: 25px auto;
+    max-width: 600px;
+}
+
+.final-heart {
+    font-size: 50px;
+    animation: beat 1.3s infinite;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #c47b9b;
+    position: relative;
+    z-index: 1;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero-card {
+        padding: 40px 20px;
+    }
+
+    .letter {
+        padding: 25px;
+        font-size: 15px;
+    }
+
+    section {
+        padding: 55px 15px;
+    }
+
+    .slideshow-box {
+        padding: 15px;
+    }
+
+    .slide-frame {
+        aspect-ratio: 3 / 4;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-card">
+
+        <div class="badge">
+            ♡ A New Month With You ♡
+        </div>
+
+        <h1>Hello, My Love</h1>
+
+        <h2>เริ่มต้นเดือนใหม่ไปด้วยกันนะ</h2>
+
+        <div class="main-heart">💗</div>
+
+        <p>
+            อีกหนึ่งเดือนที่เราได้เดินเข้ามาพร้อมกัน<br>
+            อยากให้เดือนนี้เป็นอีกเดือนที่เต็มไปด้วย<br>
+            รอยยิ้ม ความสุข และความรักของเรา
+        </p>
+
+        <button class="btn" onclick="openLove()">
+            เปิดจดหมายของเรา 💌
+        </button>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letterSection" class="hidden">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Dear My Love 💌</h2>
+            <p>ข้อความเล็ก ๆ จากใจของเค้า</p>
+        </div>
+
+        <div class="letter">
+
+            <p>ถึงเธอคนเก่งของเค้า 💗</p>
+
+            <p>
+                เดือนใหม่แล้วนะ เค้าอยากขอบคุณเธอที่ยังอยู่ด้วยกัน
+                ขอบคุณทุกช่วงเวลาที่เราได้ใช้ร่วมกัน ไม่ว่าจะเป็นวันที่เรายิ้ม
+                วันที่เราหัวเราะ หรือวันที่อาจจะมีเรื่องให้เหนื่อยบ้าง
+                ทุกช่วงเวลาเหล่านั้นมันมีความหมายกับเค้ามากจริง ๆ
+            </p>
+
+            <p>
+                เดือนที่ผ่านมาอาจมีทั้งเรื่องที่ดีและเรื่องที่ไม่ค่อยดี
+                แต่เค้าก็อยากให้เราค่อย ๆ เรียนรู้กันไป
+                คอยจับมือกันในวันที่เหนื่อย และคอยเป็นกำลังใจให้กัน
+                ในวันที่ใครสักคนต้องการมัน
+            </p>
+
+            <p>
+                เดือนนี้เค้าขอให้เธอมีแต่ความสุขนะ
+                ขอให้ทุกวันเป็นวันที่ดี ขอให้สิ่งที่เธอตั้งใจไว้สำเร็จ
+                ขอให้เธอไม่ต้องเหนื่อยจนเกินไป
+                และถ้าวันไหนโลกใจร้ายกับเธอ
+                อยากให้รู้ว่ายังมีเค้าคนนี้ที่พร้อมจะอยู่ข้าง ๆ เธอเสมอ
+            </p>
+
+            <p>
+                เค้าอาจไม่ใช่คนที่เก่งที่สุดในการรักใคร
+                แต่เค้าจะพยายามทำให้เธอรู้สึกว่าเธอมีค่ามากแค่ไหน
+                และเค้าดีใจมากที่ได้มีเธอในชีวิต
+            </p>
+
+            <p>
+                ขอให้เดือนใหม่นี้เป็นเดือนที่น่ารักสำหรับเราสองคน
+                ได้สร้างความทรงจำใหม่ ๆ ไปด้วยกันอีกเยอะ ๆ เลยนะ
+                รักเธอมาก ๆ เลย 💗
+            </p>
+
+            <div class="signature">
+                From someone who loves you ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMORIES SLIDESHOW -->
+
+<section id="memories" class="hidden">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Our Memories 📸</h2>
+
+            <p>
+                10 ภาพความทรงจำในเดือนที่ผ่านมา<br>
+                ที่เค้าอยากเก็บเอาไว้ตลอดไป
+            </p>
+
+        </div>
+
+        <div class="slideshow-box">
+
+            <div class="slide-frame" id="slideFrame">
+
+                <!-- ภาพที่ 1 -->
+                <img class="slide active" src="p1.jpg" alt="Memory 1">
+
+                <!-- ภาพที่ 2 -->
+                <img class="slide" src="p2.jpg" alt="Memory 2">
+
+                <!-- ภาพที่ 3 -->
+                <img class="slide" src="p3.jpg" alt="Memory 3">
+
+                <!-- ภาพที่ 4 -->
+                <img class="slide" src="p4.jpg" alt="Memory 4">
+
+                <!-- ภาพที่ 5 -->
+                <img class="slide" src="p5.jpg" alt="Memory 5">
+
+                <!-- ภาพที่ 6 -->
+                <img class="slide" src="p6.jpg" alt="Memory 6">
+
+                <!-- ภาพที่ 7 -->
+                <img class="slide" src="p7.jpg" alt="Memory 7">
+
+                <!-- ภาพที่ 8 -->
+                <img class="slide" src="p8.jpg" alt="Memory 8">
+
+                <!-- ภาพที่ 9 -->
+                <img class="slide" src="p9.jpg" alt="Memory 9">
+
+                <!-- ภาพที่ 10 -->
+                <img class="slide" src="p10.jpg" alt="Memory 10">
+
+            </div>
+
+            <div class="memory-caption">
+
+                <h3 id="memoryTitle">
+                    Our Little Moments ♡
+                </h3>
+
+                <p id="memoryText">
+                    ทุกภาพมีเรื่องราวของเราอยู่เสมอ
+                </p>
+
+            </div>
+
+            <div class="slide-counter" id="slideCounter">
+                01 / 10
+            </div>
+
+            <div class="dots" id="dots"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ENDING -->
+
+<section id="ending" class="hidden">
+
+    <div class="container">
+
+        <div class="final-box">
+
+            <h2>To Another Month With You ♡</h2>
+
+            <p>
+                ไม่ว่าเดือนนี้จะมีเรื่องอะไรเกิดขึ้น<br>
+                เค้าก็หวังว่าเราจะยังคงมีรอยยิ้มให้กัน<br>
+                ยังจับมือกัน และยังเลือกที่จะรักกันในทุก ๆ วัน
+            </p>
+
+            <div class="final-heart">💕</div>
+
+            <p>
+                Happy New Month, My Love<br>
+                ขอบคุณที่เป็นความน่ารักในชีวิตของเค้านะ
+            </p>
+
+            <button class="btn btn-outline" onclick="showLove()">
+                มีอีกข้อความนึงนะ 💗
+            </button>
+
+            <p id="secret" class="hidden">
+
+                หากให้เลือกใหม่อีกกี่ครั้ง<br>
+                เค้าก็ยังอยากเลือกเธออยู่ดี<br>
+
+                <strong>รักเธอที่สุดเลยนะ ♡</strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Made with love for you ♡
+</footer>
+
+<script>
+
+// OPEN WEBSITE
+
+function openLove() {
+
+    document.getElementById('letterSection').classList.remove('hidden');
+    document.getElementById('memories').classList.remove('hidden');
+    document.getElementById('ending').classList.remove('hidden');
+
+    document.getElementById('letterSection').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+// SECRET MESSAGE
+
+function showLove() {
+
+    const secret = document.getElementById('secret');
+
+    secret.classList.remove('hidden');
+
+    secret.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+}
+
+// FLOATING HEARTS
+
+const heartsContainer = document.getElementById('hearts');
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'heart';
+
+    const symbols = ['♡', '♥', '💕', '💗', '💖'];
+
+    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + '%';
+
+    heart.style.fontSize = (12 + Math.random() * 25) + 'px';
+
+    heart.style.animationDuration = (5 + Math.random() * 8) + 's';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+
+}
+
+setInterval(createHeart, 500);
+
+// SLIDESHOW
+
+const slides = document.querySelectorAll('.slide');
+
+const dotsContainer = document.getElementById('dots');
+
+const slideCounter = document.getElementById('slideCounter');
+
+const memoryTitle = document.getElementById('memoryTitle');
+
+const memoryText = document.getElementById('memoryText');
+
+let currentSlide = 0;
+
+// คำบรรยายของแต่ละภาพ
+// สามารถเปลี่ยนข้อความตรงนี้ได้เลย
+
+const memories = [
+
+    {
+        title: "Our First Memory 💗",
+        text: "ความทรงจำแรก ๆ ที่เค้าอยากเก็บไว้"
+    },
+
+    {
+        title: "Your Beautiful Smile 🌷",
+        text: "รอยยิ้มของเธอเป็นสิ่งที่เค้าชอบที่สุด"
+    },
+
+    {
+        title: "A Special Day ✨",
+        text: "วันธรรมดาที่กลายเป็นวันพิเศษ"
+    },
+
+    {
+        title: "Just Us 💕",
+        text: "แค่มีเธออยู่ด้วยก็มีความสุขแล้ว"
+    },
+
+    {
+        title: "Little Happiness ☁️",
+        text: "ความสุขเล็ก ๆ ที่เราได้มีร่วมกัน"
+    },
+
+    {
+        title: "My Favorite Person 🧸",
+        text: "เธอเป็นคนที่เค้าอยากเล่าเรื่องทุกอย่างให้ฟัง"
+    },
+
+    {
+        title: "Sweet Memories 🎀",
+        text: "ทุกช่วงเวลาของเรามันน่ารักเสมอ"
+    },
+
+    {
+        title: "Thank You 💌",
+        text: "ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิตเค้า"
+    },
+
+    {
+        title: "Still Loving You 💖",
+        text: "และเค้าก็ยังรักเธอเหมือนเดิม"
+    },
+
+    {
+        title: "To Be Continued ♡",
+        text: "เรื่องราวของเรายังมีอีกหลายบทเลยนะ"
+    }
+
+];
+
+// CREATE DOTS
+
+slides.forEach((slide, index) => {
+
+    const dot = document.createElement('div');
+
+    dot.className = 'dot';
+
+    if (index === 0) {
+        dot.classList.add('active');
+    }
+
+    dotsContainer.appendChild(dot);
+
+});
+
+// SLIDE FUNCTION
+
+function showSlide(index) {
+
+    slides.forEach((slide, i) => {
+
+        slide.classList.remove('active');
+
+        dotsContainer.children[i].classList.remove('active');
+
+    });
+
+    slides[index].classList.add('active');
+
+    dotsContainer.children[index].classList.add('active');
+
+    memoryTitle.textContent = memories[index].title;
+
+    memoryText.textContent = memories[index].text;
+
+    slideCounter.textContent =
+        String(index + 1).padStart(2, '0') + ' / 10';
+
+}
+
+// AUTO SLIDE EVERY 4 SECONDS
+
+setInterval(() => {
+
+    currentSlide++;
+
+    if (currentSlide >= slides.length) {
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+
+}, 4000);
+
+</script>
+
+</body>
+</html>
